@@ -29,12 +29,15 @@
       <a href="#build" id="nav-build">Build a deck</a>
       <a href="#check" id="nav-check">Check a deck</a>
       <a href="#bag" id="nav-bag">Chaos bag</a>
+      <a href="#resources" id="nav-resources">Resources</a>
     </nav>
   </header>
 
   <main class="wrap" id="view-build" hidden></main>
 
   <main class="wrap" id="view-bag" hidden></main>
+
+  <main class="wrap" id="view-resources" hidden></main>
 
   <main class="wrap" id="view-check">
     <section class="panel input-panel" aria-label="Your deck">
@@ -80,7 +83,7 @@
   </main>
 
   <footer class="wrap footer">
-    <p>Card data from <a href="https://github.com/Kamalisk/arkhamdb-json-data">arkhamdb-json-data</a>, card images from <a href="https://arkhamdb.com">ArkhamDB</a>, chaos bags from the <a href="https://github.com/zzorba/arkham-cards-data">Arkham Cards</a> campaign data, token images as hosted by the <a href="https://github.com/argonui/SCED">SCED</a> Tabletop Simulator mod. Arkham Horror: The Card Game is © Fantasy Flight Games. This is an unofficial fan tool. The grades are rules of thumb, not gospel.</p>
+    <p>Card data from <a href="https://github.com/Kamalisk/arkhamdb-json-data">arkhamdb-json-data</a>, card images from <a href="https://arkhamdb.com">ArkhamDB</a>, chaos bags from the <a href="https://github.com/zzorba/arkham-cards-data">Arkham Cards</a> campaign data, rulebooks and taboo lists linked from <a href="https://www.fantasyflightgames.com/product/arkham-horror-the-card-game/">Fantasy Flight Games</a>, token images as hosted by the <a href="https://github.com/argonui/SCED">SCED</a> Tabletop Simulator mod. Arkham Horror: The Card Game is © Fantasy Flight Games. This is an unofficial fan tool. The grades are rules of thumb, not gospel.</p>
   </footer>
 
   <div id="preview" class="hover-preview" aria-hidden="true"></div>
@@ -90,7 +93,7 @@
     // Always load the newest version: look up the current version number (never cached),
     // then load every script and the stylesheet with that number so phones can't serve stale copies.
     (function () {
-      var mods = ['app', 'parse', 'analyze', 'sample', 'builder-ui', 'build', 'campaign', 'engines', 'claude', 'gemini', 'chaos'];
+      var mods = ['app', 'parse', 'analyze', 'sample', 'builder-ui', 'build', 'campaign', 'engines', 'claude', 'gemini', 'chaos', 'resources'];
       function start(v) {
         window.APP_VERSION = String(v);
         var map = { imports: {} };

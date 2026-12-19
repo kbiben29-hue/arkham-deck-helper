@@ -328,3 +328,21 @@ details.orig summary { cursor: pointer; color: var(--muted); font-size: 14px; pa
 .tok-img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; z-index: 1; }
 .tok.img-ok { box-shadow: 0 2px 4px rgba(0,0,0,.35); background: transparent; }
 .tok.img-ok::after, .tok.img-ok > svg, .tok.img-ok > b { visibility: hidden; }
+
+/* Resources tab */
+.res-top h2, .res-sec h2 { font-size: 30px; }
+.res-tabs { margin-top: 14px; }
+.res-filters { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; margin-top: 10px; }
+.res-search { flex: 1 1 220px; max-width: 360px; }
+.res-search input { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: inherit; }
+.res-sec { margin-top: 16px; }
+.res-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 12px; margin-top: 14px; }
+.res-group { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--bg); }
+.res-group h3 { font-size: 21px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.res-ch { font: 700 11.5px "Source Sans 3", sans-serif; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); white-space: nowrap; }
+.res-group .hint { margin-top: 4px; }
+.res-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 2px; }
+.res-link { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 8px; border-radius: 8px; text-decoration: none; color: var(--ink); font-size: 15px; line-height: 1.3; }
+.res-link:hover, .res-link:focus-visible { background: var(--bg2); }
+.res-link span:last-child { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset: 3px; }
+.res-kind { flex: none; font-size: 11px; text-transform: uppercase; font-weight: 700; letter-spacing: .04em; color: var(--accent-ink); background: var(--accent); border-radius: 5px; padding: 2px 6px; min-width: 38px; text-align: center; }

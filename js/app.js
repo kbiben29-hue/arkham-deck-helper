@@ -3,6 +3,7 @@ import { analyze, ROLES } from './analyze.js';
 import { SAMPLE_DECK } from './sample.js';
 import { initBuilder } from './builder-ui.js';
 import { initChaos } from './chaos.js';
+import { initResources } from './resources.js';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -301,7 +302,7 @@ $('#deck-text').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.m
 $('#deck-link').addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
 
 // --- Views ----------------------------------------------------------------
-const VIEWS = ['build', 'check', 'bag'];
+const VIEWS = ['build', 'check', 'bag', 'resources'];
 function showView() {
   const h = location.hash.slice(1);
   const v = VIEWS.includes(h) ? h : 'build';
@@ -344,6 +345,7 @@ setInterval(checkVersion, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) checkVersion(); });
 
 // --- Start ----------------------------------------------------------------
+initResources({ esc, store }); // needs no card data
 (async () => {
   $('#deck-text').value = store.get('text') || SAMPLE_DECK;
   $('#deck-link').value = store.get('link') || '';
