@@ -304,7 +304,7 @@ $('#deck-link').addEventListener('keydown', e => { if (e.key === 'Enter') check(
 // --- Views ----------------------------------------------------------------
 const VIEWS = ['build', 'check', 'bag', 'resources'];
 function showView() {
-  const h = location.hash.slice(1);
+  const h = location.hash.slice(1).split('/')[0]; // e.g. #resources/<pdf> is still the Resources view
   const v = VIEWS.includes(h) ? h : 'build';
   for (const name of VIEWS) {
     $(`#view-${name}`).hidden = name !== v;

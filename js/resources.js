@@ -1,5 +1,6 @@
-// "Resources" tab: links to the official rulebooks, campaign guides, investigator rules,
-// taboo lists and errata, all hosted by Fantasy Flight Games. Nothing is copied into this repo.
+// "Resources" tab: the official rulebooks, campaign guides, investigator rules,
+// taboo lists and errata, all hosted by Fantasy Flight Games. PDFs open in the in-app reader
+// (js/pdfview.js) at #resources/<id>; nothing is copied into this repo.
 // Links checked against FFG's support page (December 2026). When FFG posts a new file,
 // add it here; products with nothing posted yet link to their product page instead.
 
@@ -139,6 +140,17 @@ const SECTIONS = [
   },
 ];
 
+import { openPdf } from './pdfview.js';
+
+// A short id per PDF for its #resources/<id> link: the file name without ".pdf".
+const docId = url => url.split('/').pop().replace(/\.pdf$/i, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const PDFS = new Map(); // id -> { id, label, url, group }
+for (const s of SECTIONS) for (const g of s.groups) for (const [label, url, kind] of g.docs) {
+  if (kind === 'page') continue;
+  const id = docId(url);
+  if (!PDFS.has(id)) PDFS.set(id, { id, label, url, group: g.title.startsWith('Chapter') ? `${s.title} · ${g.title}` : g.title });
+}
+
 export function initResources(ui) {
   const { esc, store } = ui;
   const root = document.querySelector('#view-resources');
@@ -146,8 +158,9 @@ export function initResources(ui) {
   let ch = store.get('res-ch') || 'all';
   let q = '';
 
-  const link = ([label, url, kind]) => `<li><a class="res-link" href="${esc(url)}" target="_blank" rel="noopener">`
-    + `<span class="res-kind">${kind === 'page' ? 'Page' : 'PDF'}</span><span>${esc(label)}</span></a></li>`;
+  const link = ([label, url, kind]) => kind === 'page'
+    ? `<li><a class="res-link" href="${esc(url)}" target="_blank" rel="noopener"><span class="res-kind page">Web</span><span>${esc(label)}</span><span class="res-ext" aria-label="opens in a new tab">↗</span></a></li>`
+    : `<li><a class="res-link" href="#resources/${docId(url)}"><span class="res-kind">PDF</span><span>${esc(label)}</span></a></li>`;
 
   function render() {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -179,9 +192,11 @@ export function initResources(ui) {
   }
 
   root.innerHTML = `
+    <div id="res-reader" hidden></div>
+    <div id="res-list">
     <section class="panel res-top">
       <h2>Resources</h2>
-      <p class="hint">Official rulebooks, campaign guides, investigator rules and taboo lists from Fantasy Flight Games. Each opens in a new tab. Everything FFG has posted is also on their <a href="${SUPPORT}" target="_blank" rel="noopener">support page</a>.</p>
+      <p class="hint">Official rulebooks, campaign guides, investigator rules and taboo lists from Fantasy Flight Games. PDFs open right here in the app; web pages open in a new tab. Everything FFG has posted is also on their <a href="${SUPPORT}" target="_blank" rel="noopener">support page</a>.</p>
       <div class="chips res-tabs" role="group" aria-label="Section">
         ${SECTIONS.map(s => `<button class="chip-btn" data-sec="${s.id}">${esc(s.title)}</button>`).join('')}
       </div>
@@ -196,7 +211,8 @@ export function initResources(ui) {
         </label>
       </div>
     </section>
-    <div id="res-body"></div>`;
+    <div id="res-body"></div>
+    </div>`;
 
   root.addEventListener('click', e => {
     const s = e.target.closest('[data-sec]'), c = e.target.closest('[data-ch]');
@@ -205,6 +221,30 @@ export function initResources(ui) {
   });
   root.querySelector('#res-q').addEventListener('input', e => { q = e.target.value; render(); });
   render();
+
+  // Reader: #resources/<id> opens a PDF; going back (or the Back button) returns to the list.
+  const reader = root.querySelector('#res-reader'), list = root.querySelector('#res-list');
+  let close = null, listY = 0, fromList = false;
+  function route() {
+    const [view, id] = location.hash.slice(1).split('/');
+    const doc = view === 'resources' && id ? PDFS.get(decodeURIComponent(id)) : null;
+    if (close) { close(); close = null; }
+    if (doc) {
+      if (!list.hidden) listY = scrollY;
+      list.hidden = true; reader.hidden = false;
+      window.scrollTo({ top: 0 });
+      close = openPdf(reader, doc, { esc, store, onClose: () => {
+        if (fromList) history.back(); else location.hash = '#resources';
+      } });
+    } else {
+      const wasOpen = list.hidden;
+      reader.hidden = true; list.hidden = false;
+      if (wasOpen && view === 'resources') requestAnimationFrame(() => window.scrollTo({ top: listY }));
+    }
+  }
+  root.addEventListener('click', e => { if (e.target.closest('a[href^="#resources/"]')) fromList = true; });
+  addEventListener('hashchange', () => { route(); if (!location.hash.startsWith('#resources/')) fromList = false; });
+  route();
 }
 
 // For the link checker (scripts/check-resources.mjs).

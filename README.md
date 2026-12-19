@@ -5,7 +5,7 @@ Two tools for Arkham Horror: The Card Game:
 - **Build a deck**: tick the products you own (every Chapter One and Chapter Two release, standalone scenarios, parallels, novellas and promos), choose an investigator or a role, then let it build a full level-0 deck or walk you through picking cards step by step with a live checkup.
   It also asks what you're playing (any campaign, Return to box or standalone scenario), reads that campaign's encounter cards to see what it throws at you, and offers several decks built around different plans. There's an "outside the box" setting, and Claude can add its own ideas through Claude in Chrome or the Claude app.
 - **Chaos bag**: the guide's bag for every campaign (whole-campaign start bags at each difficulty, saved as you change them) and every standalone scenario and side story, pull scenario token effects for every scenario at either difficulty, draw tokens (bless/curse redraw and leave the bag), and see your exact odds of passing a test.
-- **Resources**: links to every official rulebook FFG has posted: the main manuals for Chapter One and Chapter Two (including the Arkham Grimoire), each campaign expansion's guide, each investigator expansion's rules, standalone scenario rules, and the taboo lists and errata for both chapters. Filter by chapter or search.
+- **Resources**: every official rulebook FFG has posted: the main manuals for Chapter One and Chapter Two (including the Arkham Grimoire), each campaign expansion's guide, each investigator expansion's rules, standalone scenario rules, and the taboo lists and errata for both chapters. Filter by chapter or search. PDFs open in a reader inside the app (page jump, zoom, contents menu where the book has one, remembers your page); each has its own link like `#resources/ahc100-rulebook-web`.
 - **Check a deck**: paste a deck (or an ArkhamDB link) and see what it does well, where it's thin, and what to fix first.
 
 ## What it checks
@@ -41,7 +41,8 @@ node scripts/build-cards.mjs ../arkhamdb-json-data
 - `js/campaign.js`: campaign and scenario profiles (from `data/campaigns.json`) turned into findings and deck targets.
 - `js/engines.js`: deck themes (Tomes, Spells, evade, bless…) and which ones your collection supports.
 - `js/chaos.js`: the Chaos bag tab.
-- `js/resources.js`: the Resources tab's list of official links. `node scripts/check-resources.mjs` checks they all still open.
+- `js/resources.js`: the Resources tab's list of official links.
+- `js/pdfview.js`: the in-app PDF reader. Uses PDF.js from jsDelivr and loads each PDF straight from FFG's file server, which allows this site's address; nothing is copied into the repo. `node scripts/check-resources.mjs` checks they all still open.
 - `js/claude.js`: the brief for Claude and the parser for its reply.
 - `js/app.js`: the Check a deck screen, card previews and page routing.
 - `js/sample.js`: the sample deck shown on first visit.
